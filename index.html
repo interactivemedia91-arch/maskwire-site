@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maskwire: your iPhone moves your 3D avatar</title>
+<meta name="description" content="Maskwire turns your iPhone into a face tracker for the 3D avatar you already have. Works with Warudo and VSeeFace over your own Wi-Fi. Try it free, then pay once.">
+<link rel="canonical" href="https://maskwire.app/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#16121a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maskwire">
+<meta property="og:url" content="https://maskwire.app/">
+<meta property="og:title" content="You wink. It winks.">
+<meta property="og:description" content="Maskwire turns your iPhone into a face tracker for the 3D avatar you already have.">
+<meta property="og:image" content="https://maskwire.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A fox mask and a 3D avatar with fox ears, both winking">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/rocknroll.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/mplus1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/home.css">
+<script>document.documentElement.className = 'js'</script>
+</head>
+<body>
+<a class="skip" href="#programs">Skip the menu</a>
+<main>
+<section class="row hero">
+  <div class="you"></div>
+  <canvas id="fox" role="img" aria-label="The Maskwire fox pulls a face, like you do in front of the iPhone"></canvas>
+  <noscript><img class="foxstill" src="/assets/fox/hero.webp" width="680" height="900" alt="The Maskwire fox winks"></noscript>
+  <div id="girl">
+    <picture><source media="(max-width:51.25em)" srcset="/assets/girl/wink-phone.webp"><img src="/assets/girl/wink.webp" width="1000" height="1000" fetchpriority="high" alt="A 3D avatar with fox ears pulls the same face"></picture>
+    <canvas role="img" aria-label="A 3D avatar with fox ears pulls the same face"></canvas>
+  </div>
+  <div class="line"></div>
+  <nav class="bar" aria-label="Main"><a class="name" href="/" aria-current="page">Maskwire</a><a class="wide" href="#programs">Programs</a><a class="wide" href="#privacy">Privacy</a><a class="wide" href="#price">Price</a><a href="/help/">Help</a></nav>
+  <svg class="waves" viewBox="0 0 150 120" aria-hidden="true"><g><path class="o" d="M22 40a30 30 0 0 1 0 40"/><path class="i" d="M22 40a30 30 0 0 1 0 40"/></g><g><path class="o" d="M58 22a56 56 0 0 1 0 76"/><path class="i" d="M58 22a56 56 0 0 1 0 76"/></g><g><path class="o" d="M94 4a84 84 0 0 1 0 112"/><path class="i" d="M94 4a84 84 0 0 1 0 112"/></g></svg>
+  <h1><span class="h1l">You <i id="v1">wink.</i></span> <span class="h1r">It <i id="v2">winks.</i></span></h1>
+  <div class="l">
+    <div class="keys" role="group" aria-label="Pick a face"><button type="button" data-f="wink" aria-pressed="true">Wink</button><button type="button" data-f="laugh" aria-pressed="false">Laugh</button><button type="button" data-f="gasp" aria-pressed="false">Gasp</button></div>
+    <p class="hint">Pick a face, or move your cursor to turn both heads.</p>
+  </div>
+  <div class="r"><p>Maskwire turns your iPhone into a face tracker for the 3D avatar you already have.</p><a class="btn" data-store aria-disabled="true" role="link">Coming soon to the App Store</a></div>
+</section>
+
+<section class="row works" id="programs" aria-labelledby="programs-h">
+  <div class="up pick">
+    <p class="ask" id="ask">Which avatar program do you use?</p>
+    <div class="prog" role="group" aria-labelledby="ask"><button type="button" data-p="warudo" aria-pressed="true">Warudo</button><button type="button" data-p="vseeface" aria-pressed="false">VSeeFace</button><button type="button" data-p="other" aria-pressed="false">Another program</button></div>
+    <div class="phone on" data-for="warudo"><p>Then your iPhone says:</p><p class="says">Open this on your computer</p><p class="addr">http://192.168.1.20:8080</p><small>Your phone shows its own address. When you open it, Maskwire finds the computer.</small></div>
+    <div class="phone" data-for="vseeface"><p>Then your iPhone says:</p><p class="says">Connect VSeeFace</p><p class="addr">192.168.1.20</p><small>Your phone shows its own address. You type it into VSeeFace once.</small></div>
+    <div class="phone" data-for="other"><p>Then your iPhone says:</p><p class="says">Connect your avatar program</p><p class="addr">192.168.1.20</p><small>Your phone shows its own address. If the program asks for a port, it’s 49983.</small></div>
+  </div>
+  <div class="line"></div>
+  <div class="show">
+    <h2 id="programs-h">Works with Warudo and VSeeFace</h2>
+    <div class="pc" aria-live="polite">
+      <div class="on" data-for="warudo"><h3>In Warudo</h3><ol><li><span>Choose <b>Character</b>, then <b>Setup Motion Capture</b>.</span></li><li><span>Set face tracking to <b>iFacialMocap</b> and finish the wizard.</span></li><li><span>There’s no address to type. The one Warudo shows is the computer’s own.</span></li></ol></div>
+      <div data-for="vseeface"><h3>In VSeeFace</h3><ol><li><span>Start your avatar, then open <b>Settings</b>, <b>General settings</b>.</span></li><li><span>Tick <b>iPhone/ARKit tracking receiver</b> and pick <b>iFacialMocap</b>.</span></li><li><span>Tick <b>Show IP</b>, type the address from your phone and press Enter.</span></li></ol></div>
+      <div data-for="other"><h3>In your program</h3><ol><li><span>Turn on <b>iFacialMocap</b> tracking. Programs that can receive it work with Maskwire.</span></li><li><span>If it asks for the phone’s address, type the one your phone shows.</span></li><li><span>If it doesn’t ask, open the page your phone names in the computer’s browser.</span></li></ol></div>
+    </div>
+    <p class="under">Your avatar program runs on your Windows PC. Maskwire reaches it over your own Wi-Fi, with no cable. <a href="/help/">Every step is in Help</a>.</p>
+  </div>
+</section>
+
+<section class="row stuck" id="not-moving" aria-labelledby="stuck-h">
+  <div class="up">
+    <h2 id="stuck-h"><span>You smile.</span> <span class="split pc-only" id="w1">It doesn’t.</span></h2>
+    <canvas id="fox2" aria-hidden="true"></canvas>
+    <div class="say"><p>Three lights show how far your smile got. Then Maskwire gives you one thing to try, and another if that didn’t help.</p><p><a href="/help/#not-moving">See everything it can tell you</a></p></div>
+  </div>
+  <div class="line"></div>
+  <div class="down">
+    <p class="split ph" id="w2">It doesn’t.</p>
+    <div class="puppet"><img id="puppet" src="/assets/girl/tpose.webp" width="1500" height="800" loading="lazy" alt="The avatar stands stiff with its arms out"></div>
+    <div class="card">
+      <ul class="signs" aria-label="The three lights"><li>Face seen</li><li>Sending</li><li class="off" id="moves">Avatar moves</li></ul>
+      <div aria-live="polite">
+      <ol class="tries">
+        <li class="on"><h3>Turn on face tracking in Warudo</h3><p>Warudo has to be open and listening on your computer.</p></li>
+        <li><h3>Let Warudo through the firewall</h3><p>Windows seems to be blocking it. Open <b>Windows Security</b>, then <b>Firewall &amp; network protection</b>, and allow Warudo on the network marked <b>active</b>.</p></li>
+        <li><h3>Try another avatar</h3><p>If a different one moves, yours seems to lack the 52 face shapes, often called ARKit blendshapes or Perfect Sync.</p></li>
+        <li><h3>Start Warudo as administrator</h3><p>Close other face tracking programs first. Two of them can’t listen at the same time.</p></li>
+        <li><h3>Copy the report</h3><p>It says what the phone sees and what you tried, for anyone who helps you. It has no address, and all it says about your face is whether the phone sees one.</p></li>
+      </ol>
+      <div class="yes"><h3>Your avatar is moving</h3><p>The phone’s screen goes dark in a moment, and your avatar keeps moving.</p></div>
+      </div>
+      <div class="acts"><button type="button" class="btn" id="no">Still nothing</button><button type="button" class="btn" id="yes">It moves now</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="row stay" id="privacy" aria-labelledby="privacy-h">
+  <div class="txt"><h2 id="privacy-h">Your video never crosses this line</h2><p>Maskwire turns your expressions into numbers on the iPhone. Only the numbers go to the computer you chose, over your own network. We never receive your face. <a href="/privacy/">Read the privacy policy</a>.</p></div>
+  <div class="you"><div class="frame"><canvas id="fox3" aria-hidden="true"></canvas></div></div>
+  <div class="line"></div>
+  <div class="frame pc-only"></div>
+  <div class="digits" aria-hidden="true"><span>87 0 12 64 3 41 100 8 29 55 0 73 18 2 96 34 7 61 0 22 49 80 5 13 68 0 37 91 26 4 58 11 0 77 43 9 100 31 0 52 16 84 6 24 70 1 39 95 0 47 20 66</span><span>87 0 12 64 3 41 100 8 29 55 0 73 18 2 96 34 7 61 0 22 49 80 5 13 68 0 37 91 26 4 58 11 0 77 43 9 100 31 0 52 16 84 6 24 70 1 39 95 0 47 20 66</span></div>
+  <p class="what">What crosses: 52 face shapes as numbers from 0 to 100, plus how your head and eyes move. Up to 60 times a second.</p>
+</section>
+
+<section class="row pay" id="price" aria-labelledby="price-h">
+  <div class="up free"><h2 id="price-h">See your own avatar move before you pay</h2><ul><li>10 minutes to set up</li><li>3 sessions of 5 minutes</li></ul><p>Free, with no account and no ads.</p></div>
+  <div class="line"></div>
+  <div class="once"><p class="sum">$9.99 <small>once</small></p><p>One payment unlocks Maskwire for good. There is no subscription. $9.99 is the price in the US.</p><a class="btn" data-store aria-disabled="true" role="link">Coming soon to the App Store</a><p class="need">Needs an iPhone with iOS 18 or later, and a 3D avatar with face expressions.</p></div>
+</section>
+</main>
+<footer>
+  <a class="name" href="/" aria-current="page">Maskwire</a>
+  <ul><li><a href="/help/">Help</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/support/">Support</a></li><li><a href="/licences.txt">Licences</a></li><li><button type="button" id="calm" aria-pressed="false">Stop the motion</button></li></ul>
+  <p>Maskwire is an independent app. Warudo, VSeeFace and iFacialMocap belong to their owners, who are not connected with it.</p>
+</footer>
+<script src="/assets/store.js" defer></script>
+<script src="/assets/fox.js" defer></script>
+<script src="/assets/home.js" defer></script>
+</body>
+</html>

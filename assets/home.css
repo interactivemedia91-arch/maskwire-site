@@ -1,0 +1,212 @@
+/* One line runs down the whole page: you on the left of it, your avatar on the right */
+.row{position:relative;isolation:isolate;background:var(--ink)}
+.row::before{content:"";position:absolute;inset:0;background:var(--field);clip-path:polygon(var(--a) 0,100% 0,100% 100%,var(--b) 100%);z-index:-2;transition:background-color .25s}
+.you{position:absolute;inset:0;clip-path:polygon(0 0,var(--a) 0,var(--b) 100%,0 100%);z-index:-1}
+.line{position:absolute;inset:-1px 0;background:#fff;clip-path:polygon(calc(var(--a) - 5px) 0,calc(var(--a) + 5px) 0,calc(var(--b) + 5px) 100%,calc(var(--b) - 5px) 100%);z-index:1;pointer-events:none}
+.row h2{font-size:clamp(2.4rem,5.1vw,4.9rem)}
+.row h3{font-size:1.95rem;line-height:1.15}
+.split{font-family:RocknRoll,system-ui;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;color:#fff}
+.ph{display:none}
+.calm *{animation-play-state:paused!important}
+/* Without JavaScript everything is on the page; with it, one program and one piece of advice at a time */
+.js [data-for]:not(.on),.js .tries>li:not(.on),.js .fine .tries,html:not(.js) :is(.prog,.acts,.keys,.hint,#calm){display:none}
+.js .fine .yes{display:block}
+
+/* First screen */
+.hero{--a:47%;--b:39%;--field:var(--sun);height:max(100vh,700px);height:max(100svh,700px);overflow:hidden}
+.bar{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:34px;padding:22px var(--m);font-weight:700;font-size:1.0625rem}
+.bar .name{margin-right:auto}
+.bar a:not(.name){text-decoration:none;color:var(--on,var(--ink));padding:.4em 0}
+.bar a:not(.name):hover{text-decoration:underline;text-decoration-thickness:3px}
+#fox,.foxstill{position:absolute;left:0;top:0;width:47%;height:100%;z-index:-1;clip-path:polygon(0 0,100% 0,83% 100%,0 100%);object-fit:cover}
+#girl{position:absolute;right:0;top:0;width:58%;height:100%;overflow:hidden}
+#girl img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+#girl canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+#girl.live canvas{visibility:visible}#girl.live picture{display:none}
+.hero h1 span{position:absolute;bottom:182px;z-index:3;font-size:clamp(3.4rem,6.9vw,7.2rem);white-space:nowrap}
+.hero h1 i{font-style:normal}
+.h1l{left:var(--m);color:#fff}
+.h1r{left:44.5%;color:#fff;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
+.hero .l{position:absolute;left:var(--m);bottom:34px;width:33%;z-index:2;color:#fff}
+.hero .r{position:absolute;right:0;bottom:0;width:62%;height:158px;z-index:0;display:grid;grid-template-columns:minmax(0,27em) auto;gap:14px 40px;align-items:center;justify-content:space-between;background:#fff;padding:26px var(--m) 26px 6.2%;clip-path:polygon(3.9% 0,100% 0,100% 100%,1.6% 100%);font-size:1.25rem}
+.hero .r .btn{white-space:nowrap}
+.keys{display:flex;gap:12px;margin:0 0 14px}
+.keys button{font:700 1.125rem/1 MPlus,system-ui,sans-serif;border:3px solid #fff;background:var(--ink);color:#fff;padding:16px 20px;min-height:52px;transform:skewX(-7deg);cursor:pointer;transition:transform .14s,background-color .14s}
+.keys button:hover{background:#3b3442}
+.keys button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.keys button:active{transform:skewX(-7deg) scale(.96)}
+.hint{font-size:1rem;line-height:1.45;background:var(--ink);width:fit-content;padding:4px 10px 4px 0}
+.waves{position:absolute;left:41.4%;top:34%;width:150px;z-index:3;transform:rotate(-4deg);overflow:visible}
+.waves path{fill:none;stroke-linecap:round}
+.waves .o{stroke:var(--ink);stroke-width:21}.waves .i{stroke:#fff;stroke-width:11}
+.waves g{transform-origin:0 60px}
+.pulse .waves g{animation:pop .5s both}.pulse .waves g:nth-child(2){animation-delay:.07s}.pulse .waves g:nth-child(3){animation-delay:.14s}
+@keyframes pop{0%{opacity:0;transform:translateX(-14px) scale(.8)}60%{opacity:1;transform:translateX(5px) scale(1.06)}100%{opacity:1;transform:none}}
+
+/* Programs: what the phone shows on its side, what to do on the computer on the other */
+.works{--a:39%;--b:33%;--field:var(--sky);display:grid;grid-template-columns:33fr 67fr;align-items:end;padding:120px 0 130px}
+.pick{color:#fff;padding:0 30px 0 var(--m);max-width:29rem}
+.prog{display:grid;gap:12px;margin:24px 0 0 4px;max-width:21rem}
+.prog button{font:700 1.25rem/1.2 MPlus,system-ui,sans-serif;padding:15px 20px;min-height:58px;border:3px solid #fff;background:none;color:#fff;transform:skewX(-6deg);cursor:pointer;transition:background-color .14s,color .14s}
+.prog button:hover{background:#ffffff26}
+.prog button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.phone{margin-top:46px;min-height:15.6rem}
+.ask{font:400 1.95rem/1.15 RocknRoll,system-ui;letter-spacing:-.035em;text-wrap:balance}
+.phone p{font-size:1.0625rem}
+.phone .says{font:400 1.5rem/1.2 RocknRoll,system-ui;letter-spacing:-.03em;margin:.55rem 0 .9rem}
+.phone .addr{display:block;width:fit-content;max-width:100%;background:var(--pink);color:var(--ink);font-weight:800;font-size:clamp(1.05rem,1.55vw,1.4rem);line-height:1.2;padding:.75em 1em;margin:0 0 .9rem 4px;transform:skewX(-6deg);overflow-wrap:anywhere}
+.phone small{font-size:1rem;color:#d6d0dc;display:block}
+.show{padding:0 var(--m) 0 11%}
+.show h2{max-width:11em}
+.pc{margin:42px 0 78px;background:#fff;border:6px solid var(--ink);position:relative;padding:34px 38px 30px;max-width:760px}
+.pc::after{content:"";position:absolute;left:50%;top:100%;width:150px;height:46px;background:var(--ink);transform:translateX(-50%);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+.pc h3{margin-bottom:14px}
+.pc ol,.tries ol{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px;align-content:start}
+.pc ol{min-height:10.6rem}
+.pc li,.tries ol li{counter-increment:s;display:grid;grid-template-columns:2.2rem minmax(0,1fr);align-items:baseline}
+.pc li::before,.tries ol li::before{content:counter(s);font:400 1.55rem/1 RocknRoll,system-ui}
+.under{max-width:34em}
+
+/* When it doesn't move */
+.stuck{--a:33%;--b:48%;--field:var(--pink);min-height:1030px;overflow:hidden}
+.stuck h2 span{position:absolute;top:104px;z-index:3;font-size:clamp(2.4rem,5.6vw,5.6rem);white-space:nowrap}
+.stuck h2 span:first-child{left:var(--m);color:#fff}
+.stuck h2 span:last-child{left:42%}
+#fox2{position:absolute;left:0;top:190px;width:38%;height:470px}
+.stuck .say{position:absolute;left:var(--m);top:670px;width:32%;max-width:28rem;color:#fff}
+.stuck .say p+p{margin-top:1rem}
+.puppet{position:absolute;right:0;left:41.4%;--h:min(30.5vw,500px);top:calc(596px - var(--h));height:var(--h);z-index:0;overflow:hidden}
+.puppet img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.stuck .down{padding:590px var(--m) 76px 53%}
+.card{position:relative;max-width:42rem;background:#fff;border:6px solid var(--ink);padding:26px 32px 28px;z-index:2}
+.signs{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;padding:0 0 18px;margin-bottom:20px;border-bottom:4px solid var(--ink);font-weight:700;font-size:1.0625rem}
+.signs li{display:flex;align-items:center;gap:9px}
+.signs li::before{content:"";width:18px;height:18px;border-radius:50%;border:4px solid var(--ink);background:var(--pink)}
+.signs li.off::before{background:#fff}
+.tries{list-style:none;padding:0;display:grid;gap:30px}
+.tries h3{font-size:1.75rem;margin-bottom:.6rem}
+.tries p+ol{margin-top:.8rem}
+.tries,.tries p{font-size:1.0625rem}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin:22px 4px 0}
+.acts .btn{font-size:1.0625rem;padding:.85em 1.2em}
+.acts .btn+.btn{background:#fff;color:var(--ink)}
+.acts .btn+.btn:hover{background:#ffd3e3}
+.yes{display:none}
+.acts [hidden]{display:none}
+
+/* Privacy: the picture is cut by the line, the numbers go across */
+.stay{--a:48%;--b:74%;--field:var(--violet);color:#fff;min-height:960px;overflow:hidden}
+.frame{position:absolute;left:var(--m);right:var(--m);top:110px;height:400px;border:5px dashed #fff}
+.you .frame{border:0;background:var(--pink)}
+.you canvas{width:100%;height:100%}
+.digits{position:absolute;left:41%;right:0;top:236px;z-index:2;overflow:hidden;font-weight:900;font-size:clamp(3.2rem,6.4vw,6.6rem);line-height:1.15;letter-spacing:-.03em;white-space:nowrap;color:var(--sun);-webkit-mask:linear-gradient(90deg,transparent,#000 14%);mask:linear-gradient(90deg,transparent,#000 14%)}
+.digits span{display:inline-block;padding-right:.3em;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;word-spacing:.12em;animation:send 60s linear infinite}
+@keyframes send{from{transform:translateX(-100%)}to{transform:none}}
+.what{position:absolute;left:70%;right:var(--m);top:560px;font-size:1.25rem;max-width:22em}
+.stay .txt{position:absolute;left:var(--m);bottom:80px;width:58%}
+.stay h2{font-size:clamp(2.6rem,6.1vw,6rem)}
+.stay .txt p{max-width:31em;margin-top:1.6rem;font-size:1.25rem}
+
+/* Price */
+.pay{--a:74%;--b:46%;--field:var(--sun);min-height:860px;overflow:hidden}
+.free{position:absolute;left:var(--m);top:140px;width:50%;color:#fff}
+.free ul{list-style:none;padding:0;margin-top:2.6rem;display:grid;gap:14px}
+.free li{font:400 clamp(1.5rem,2.3vw,2.2rem)/1.2 RocknRoll,system-ui;letter-spacing:-.03em;color:var(--ink);background:#fff;width:fit-content;padding:.55em .8em .6em;margin-left:5px;transform:skewX(-7deg)}
+.free li:nth-child(2){margin-left:34px}
+.free p{margin-top:2rem;max-width:22em}
+.once{position:absolute;left:60%;right:var(--m);bottom:76px}
+.sum{font:400 clamp(4.6rem,10.2vw,10.4rem)/.95 RocknRoll,system-ui;letter-spacing:-.06em}
+.once .sum{margin:0 0 0 .42em}
+.sum small{display:block;margin-left:-.35em;font-size:.42em;letter-spacing:-.04em}
+.once p{margin:1.3rem 0 1.7rem;max-width:26em}
+.once .btn{margin-left:6px}
+.need{font-size:1rem;margin:1rem 0 0!important}
+
+/* Without JavaScript the drawn foxes are pictures */
+html:not(.js) .pc [data-for]+[data-for]{margin-top:1.6rem}
+html:not(.js) #fox2{background:url(/assets/fox/help.webp) 30% 50%/auto 84% no-repeat}
+html:not(.js) #fox3{background:url(/assets/fox/support.webp) 16% 55%/auto 88% no-repeat}
+
+/* The page that isn't there */
+.lost{--a:52%;--b:42%;--field:var(--sky);min-height:100vh;min-height:max(100svh,640px);overflow:hidden}
+.lost h1 span{position:absolute;bottom:12vh;font-size:clamp(3rem,6.6vw,6.8rem);white-space:nowrap;color:#fff;z-index:2}
+.lost h1 span:first-child{left:var(--m)}.lost h1 .split{left:46%}
+.lost>img{position:absolute;left:3%;top:13vh;height:58vh;width:auto;max-width:40%;object-fit:contain;z-index:-1}
+.ways{position:absolute;left:55%;right:var(--m);top:30vh;display:flex;flex-wrap:wrap;gap:18px;font-size:1.25rem}
+.ways p{flex:1 0 100%}
+.ways .btn+.btn{background:#fff;color:var(--ink)}.ways .btn+.btn:hover{background:#d9f4ff}
+
+@media (min-width:51.26em) and (max-width:75em){
+  .hero .r{font-size:1.0625rem;line-height:1.45;gap:14px 22px;padding-block:14px}.hero .r .btn{font-size:1rem;padding:18px}
+  .once{left:63%}
+  .stuck{min-height:1090px}
+}
+/* On a phone the line lies down: you above it, your avatar below */
+@media (max-width:51.25em){
+  .ph{display:block}.pc-only{display:none}
+  .bar{padding:16px var(--m);gap:20px}.bar .wide{display:none}.bar a:not(.name){color:#fff}
+  .row h2{font-size:2.35rem}.row h3,.ask{font-size:1.7rem}
+
+  .hero{height:auto;display:grid;grid-template-rows:20.7rem 16.1rem auto;background:#fff}
+  .hero .you{background:var(--ink);clip-path:polygon(0 0,100% 0,100% 18.7rem,0 21.5rem)}
+  .hero::before{inset:17.6rem 0 auto;height:19.2rem;clip-path:none}
+  .hero .line{clip-path:polygon(0 21.2rem,100% 18.4rem,100% 19rem,0 21.8rem)}
+  #fox,.foxstill{width:100%;height:21.5rem;clip-path:polygon(0 0,100% 0,100% 87%,0 100%)}
+  .foxstill{object-fit:contain;object-position:right}
+  html:not(.js) #fox2{background-position:50% 50%}html:not(.js) #fox3{background-size:auto 66%;background-position:18% 40%}
+  #girl{width:100%;height:18.35rem;top:18.45rem}
+  .hero h1 span{font-size:min(2.9rem,12vw);bottom:auto}
+  .hero h1 .h1l{top:3.9rem;width:3em;white-space:normal}
+  .hero h1 .h1r{top:32.3rem;left:auto;right:var(--m);font-size:min(3.65rem,15vw)}
+  .waves{left:72%;top:18.7rem;width:78px;transform:rotate(83deg)}
+  .hero .l{top:10.9rem;bottom:auto;width:auto}
+  .hero .l .hint{display:none}
+  .keys{flex-direction:column;gap:5px;align-items:flex-start;margin-left:3px}
+  .keys button{min-height:44px;padding:8px 14px;font-size:1rem}
+  .hero .r{position:static;grid-row:3;width:auto;grid-template-columns:1fr;height:auto;clip-path:none;border-top:5px solid var(--ink);padding:20px var(--m) 26px;gap:16px;font-size:1.0625rem}
+  .hero .r .btn{margin:0 5px;white-space:normal}
+
+  /* Every other part: a dark block that ends in a slant with a white edge, then its colour */
+  .works,.stuck,.stay,.pay{display:block;min-height:0;padding:0}
+  .row:not(.hero)::before{clip-path:none}
+  .row:not(.hero)>.line{position:relative;inset:auto;height:58px;margin-top:-58px;clip-path:polygon(0 48px,100% 0,100% 10px,0 58px)}
+  .up,.row.stay>.you{background:var(--ink);clip-path:polygon(0 0,100% 0,100% calc(100% - 53px),0 calc(100% - 5px))}
+  .up{color:#fff;max-width:none;width:auto;padding:56px var(--m) 92px}
+  .prog{max-width:none;margin-right:4px}
+  .phone{margin-top:34px;min-height:0}
+  .phone .addr{font-size:1.25rem}
+  .show{padding:44px var(--m) 72px}
+  .pc{padding:24px 20px;margin:28px 0 66px}.pc ol{min-height:0}
+
+  .stuck .up{padding-bottom:80px}
+  .stuck h2 span:first-child{position:static;font-size:3.2rem}
+  #fox2{position:static;width:100%;height:15rem;margin:.6rem 0 1.4rem}
+  .stuck .say{position:static;width:auto;max-width:none}
+  .stuck .down{position:relative;padding:18px var(--m) 64px}
+  .stuck .ph{font-size:3.2rem;line-height:1.05;letter-spacing:-.035em;text-align:right;position:relative;z-index:1}
+  .puppet{position:relative;left:auto;top:auto;height:15rem;margin:-.6rem calc(var(--m)*-1) 0}
+  .card{margin-top:-2.6rem;max-width:none;padding:20px 20px 24px}
+  .signs{gap:4px 18px;font-size:1rem;padding-bottom:14px}
+  .acts .btn{flex:1 1 9rem;padding-inline:.6em}
+
+  .stay .txt{position:static;width:auto;background:var(--ink);padding:56px var(--m) 36px}
+  .row.stay>.you{display:block;position:relative;inset:auto;height:21rem;z-index:0;margin-top:-1px}
+  .you .frame{left:var(--m);right:var(--m);top:0;height:100%}
+  .digits{left:58%;right:var(--m);top:auto;bottom:0;height:31rem;font-size:3.6rem;line-height:1.12;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+  .digits span{display:block;white-space:normal;width:min-content;padding:0;margin:0 auto;text-align:center;animation-name:drop}
+  .what{position:static;width:50%;margin:0;padding:34px 0 60px var(--m);box-sizing:content-box;min-height:12rem;font-size:1.0625rem}
+
+  .free{position:static}.free ul{margin-top:1.8rem}.free li{font-size:1.4rem}.free li:nth-child(2){margin-left:20px}
+  .once{position:static;padding:30px var(--m) 64px}
+  .sum{font-size:5.4rem}.once .sum{margin-left:-.04em}.sum small{margin-left:0}
+
+  .lost{min-height:0;display:flex;flex-direction:column;background:var(--sky)}
+  .lost::before{display:none}
+  .lost::after{content:"";position:absolute;inset:0 0 auto;height:27rem;background:var(--ink);clip-path:polygon(0 0,100% 0,100% calc(100% - 53px),0 calc(100% - 5px));z-index:-2}
+  .lost h1 span{font-size:3.2rem;bottom:auto}
+  .lost h1 span:first-child{top:4.4rem}.lost h1 .split{left:auto;right:var(--m);top:27.6rem;font-size:2.7rem}
+  .lost>img{position:static;height:17rem;max-width:none;margin:8.6rem auto 0;align-self:center}
+  .lost>.line{margin-top:-2.2rem!important}
+  .ways{position:static;padding:5.4rem var(--m) 5rem;font-size:1.0625rem}
+}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}

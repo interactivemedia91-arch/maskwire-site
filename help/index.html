@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Maskwire and fix an avatar that doesn’t move</title>
+<meta name="description" content="Connect Maskwire to Warudo, VSeeFace or another avatar program, step by step, and find out why your avatar doesn’t move.">
+<link rel="canonical" href="https://maskwire.app/help/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#16121a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maskwire">
+<meta property="og:url" content="https://maskwire.app/help/">
+<meta property="og:title" content="Set up Maskwire and fix an avatar that doesn’t move">
+<meta property="og:description" content="Connect Maskwire to Warudo, VSeeFace or another avatar program, step by step, and find out why your avatar doesn’t move.">
+<meta property="og:image" content="https://maskwire.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A fox mask and a 3D avatar with fox ears, both winking">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/rocknroll.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/mplus1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="doc">
+<a class="skip" href="#text">Skip the menu</a>
+<header class="head"><a class="name" href="/">Maskwire</a><a class="wide" href="/help/" aria-current="page">Help</a><a class="wide" href="/privacy/">Privacy</a><a class="wide" href="/support/">Support</a><a class="only" href="/support/">Support</a></header>
+<main class="sides">
+  <div class="side">
+    <h1>Get your avatar moving</h1>
+    <nav aria-label="On this page"><ul><li><a href="#before">Before you start</a></li><li><a href="#warudo">Warudo</a></li><li><a href="#vseeface">VSeeFace</a></li><li><a href="#other">Another program</a></li><li><a href="#not-moving">If your avatar doesn’t move</a></li><li><a href="#phone">On the phone</a></li><li><a href="#computer">On the computer</a></li><li><a href="#firewall">Firewall</a></li></ul></nav>
+    <img class="fox" src="/assets/fox/help.webp" width="440" height="440" alt="" loading="lazy">
+  </div>
+  <div class="text" id="text">
+    <p class="lead" id="before">Maskwire sends your expressions from the iPhone to the avatar program on your computer. Keep the phone next to you: it shows these steps with your own addresses filled in.</p>
+    <p>You need three things:</p>
+    <ul>
+    <li>an iPhone with iOS 18 or later</li>
+    <li>a Windows PC with your avatar program, on the same network as the phone (the PC can use a cable, the phone uses Wi-Fi)</li>
+    <li>a 3D avatar with face expressions.</li>
+    </ul>
+    <p>When iOS asks, allow the <b>Camera</b> and the <b>Local Network</b>. Without them the phone can’t see your face or reach your computer.</p>
+
+    <h2 id="warudo">Warudo<a class="to" href="#warudo" aria-hidden="true" tabindex="-1">#</a></h2>
+    <ol>
+    <li><span>In Maskwire, choose <b>Warudo</b>. The phone shows a web address, for example <span class="addr">http://192.168.1.20:8080</span></span></li>
+    <li><span>Open that address on your computer, in any browser on the same Wi-Fi. Type all of it, with the number at the end.</span></li>
+    <li><span>The phone asks “Use this computer?” If the computer is yours, tap <b>Use this computer</b>.</span></li>
+    <li><span>In Warudo, choose <b>Character</b>, then <b>Setup Motion Capture</b>.</span></li>
+    <li><span>Set face tracking to <b>iFacialMocap</b> and finish the wizard.</span></li>
+    <li><span>Open your mouth wide and watch Warudo. If your avatar opens its mouth too, tap <b>It moves</b>. If not, tap <b>Nothing moves</b>.</span></li>
+    </ol>
+    <p class="note">There’s no address to type in Warudo. The one Warudo shows is the computer’s own.</p>
+
+    <h2 id="vseeface">VSeeFace<a class="to" href="#vseeface" aria-hidden="true" tabindex="-1">#</a></h2>
+    <ol>
+    <li><span>In Maskwire, choose <b>VSeeFace</b>. The phone shows its address, for example <span class="addr">192.168.1.20</span></span></li>
+    <li><span>In VSeeFace, start your avatar, then open <b>Settings</b>, <b>General settings</b>.</span></li>
+    <li><span>Tick <b>iPhone/ARKit tracking receiver</b> and pick <b>iFacialMocap</b>.</span></li>
+    <li><span>Tick <b>Show IP</b>, type the address from your phone and press Enter.</span></li>
+    <li><span>The phone asks “Use this computer?” If the computer is yours, tap <b>Use this computer</b>.</span></li>
+    <li><span>Open your mouth wide and watch VSeeFace. If your avatar opens its mouth too, tap <b>It moves</b>. If not, tap <b>Nothing moves</b>.</span></li>
+    </ol>
+
+    <h2 id="other">Another program<a class="to" href="#other" aria-hidden="true" tabindex="-1">#</a></h2>
+    <p>Maskwire sends your face in the format of iFacialMocap, so your program has to be able to receive that. We have seen it work in Warudo and VSeeFace.</p>
+    <ol>
+    <li><span>In Maskwire, choose <b>Another program</b>. The phone shows its address, for example <span class="addr">192.168.1.20</span></span></li>
+    <li><span>Turn on <b>iFacialMocap</b> tracking in the program.</span></li>
+    <li><span>If it asks for the phone’s address, type the one on your phone. If it asks for a port, it’s <b>49983</b>.</span></li>
+    <li><span>If it doesn’t ask, look at the last step on the phone. It names a web page. Open that page in the computer’s browser.</span></li>
+    <li><span>The phone asks “Use this computer?” If the computer is yours, tap <b>Use this computer</b>.</span></li>
+    <li><span>Open your mouth wide and watch your avatar. If your avatar opens its mouth too, tap <b>It moves</b>. If not, tap <b>Nothing moves</b>.</span></li>
+    </ol>
+
+    <h2 id="not-moving">If your avatar doesn’t move<a class="to" href="#not-moving" aria-hidden="true" tabindex="-1">#</a></h2>
+    <p>Tap <b>Nothing moves</b> on the phone, or <b>It stopped moving</b> if it worked before. Maskwire shows one thing to try. If that didn’t help, tap <b>Still nothing</b> for the next one.</p>
+    <p>The three lights on the phone show how far your face got:</p>
+    <ul class="lights">
+    <li><div><b>Face seen</b> The camera sees your face. If this one is off, <a href="#show-face">show your whole face</a>.</div></li>
+    <li><div><b>Sending</b> Your face leaves the phone. While this one is off, nothing you do on the computer can help, so <a href="#phone">start with the phone</a>.</div></li>
+    <li><div><b>Avatar moves</b> This one comes on when you say that your avatar moves. The phone can’t see your computer’s screen. If only this one is off, <a href="#computer">look at the computer</a>.</div></li>
+    </ul>
+    <p>Here is everything Maskwire can tell you, in the same order as on the phone.</p>
+
+    <h2 id="phone">On the phone<a class="to" href="#phone" aria-hidden="true" tabindex="-1">#</a></h2>
+    <h3 id="camera">Let Maskwire see your face<a class="to" href="#camera" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>The camera is switched off for this app. Your picture never leaves the phone.</p>
+    <ol>
+    <li><span>On the phone, open <b>Settings</b> and find Maskwire. The button <b>Open Settings</b> in Maskwire takes you there.</span></li>
+    <li><span>Turn on <b>Camera</b>.</span></li>
+    </ol>
+    <h3 id="wifi">Join your computer’s Wi-Fi<a class="to" href="#wifi" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>The phone isn’t on Wi-Fi. It has to be on the same network as the computer, which can also use a cable.</p>
+    <h3 id="local-network">Allow Local Network<a class="to" href="#local-network" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>If iOS is asking, tap <b>Allow</b>. If you’ve already answered, turn it on in Settings.</p>
+    <ol>
+    <li><span>On the phone, open <b>Settings</b> and find Maskwire. The button <b>Open Settings</b> in Maskwire takes you there.</span></li>
+    <li><span>Turn on <b>Local Network</b>.</span></li>
+    <li><span>Come back to Maskwire. If the switch isn’t there, restart the phone.</span></li>
+    </ol>
+    <h3 id="no-answer">Your computer isn’t answering<a class="to" href="#no-answer" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>It seems to be off, asleep or on another network. It may also have a new address.</p>
+    <ol>
+    <li><span>Wake the computer and check its network.</span></li>
+    <li><span>If it still doesn’t answer, tap <b>Connect again</b> on the phone.</span></li>
+    </ol>
+    <h3 id="other-apps">Close other face tracking apps<a class="to" href="#other-apps" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>Another app on this phone is using the connection your avatar program needs. Warudo doesn’t need this one.</p>
+    <ol>
+    <li><span>Open the app switcher and swipe those apps away.</span></li>
+    <li><span>Come back to Maskwire and connect your program again.</span></li>
+    <li><span>If the message stays, restart the phone.</span></li>
+    </ol>
+    <h3 id="page">Get the page to open, or check the address you typed<a class="to" href="#page" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>The computer hasn’t reached the phone yet. They seem to be on different networks, or the address has a typing mistake.</p>
+    <ol>
+    <li><span>For Warudo, type the whole web address, from <b>http://</b> to the number at the end. For other programs, the address has to be exactly the one on your phone.</span></li>
+    <li><span>Use the same Wi-Fi on both, not a guest network.</span></li>
+    <li><span>Turn off any VPN on the phone and on the computer.</span></li>
+    </ol>
+    <h3 id="show-face">Show your whole face<a class="to" href="#show-face" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>The phone doesn’t see a face, so your avatar has nothing to copy.</p>
+    <ol>
+    <li><span>Hold the phone upright, about an arm’s length away.</span></li>
+    <li><span>Put more light on your face.</span></li>
+    <li><span>Take off a mask or dark glasses.</span></li>
+    </ol>
+    <h3 id="restart">Restart Maskwire<a class="to" href="#restart" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>The phone isn’t sending your face yet, so there’s nothing to fix on the computer.</p>
+    <ol>
+    <li><span>Swipe Maskwire away in the app switcher, with any other app that uses the camera.</span></li>
+    <li><span>Open Maskwire again and look at the phone.</span></li>
+    <li><span>If it still isn’t sending, restart the phone.</span></li>
+    </ol>
+
+    <h2 id="computer">On the computer<a class="to" href="#computer" aria-hidden="true" tabindex="-1">#</a></h2>
+    <h3 id="tracking">Turn on face tracking in your program<a class="to" href="#tracking" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>Your avatar program has to be open and listening. Go through its steps once more: <a href="#warudo">Warudo</a>, <a href="#vseeface">VSeeFace</a> or <a href="#other">another program</a>.</p>
+    <h3 id="firewall">Let your program through the firewall<a class="to" href="#firewall" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>Windows seems to be blocking it.</p>
+    <ol>
+    <li><span>On the computer, open <b>Windows Security</b>, then <b>Firewall &amp; network protection</b>. If Maskwire’s page is still open in the computer’s browser, its button <b>Open firewall settings</b> takes you there.</span></li>
+    <li><span>See which network is marked <b>active</b>: Private or Public.</span></li>
+    <li><span>Choose <b>Allow an app through firewall</b>, then <b>Change settings</b>.</span></li>
+    <li><span>Find your program, tick the box in that network’s column and press OK.</span></li>
+    </ol>
+    <h3 id="another-avatar">Try another avatar<a class="to" href="#another-avatar" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>If a different one moves, yours seems to lack the 52 face shapes, often called ARKit blendshapes or Perfect Sync.</p>
+    <ol>
+    <li><span>Load another avatar in your program, one made for Perfect Sync.</span></li>
+    <li><span>Open your mouth wide.</span></li>
+    </ol>
+    <h3 id="administrator">Start your program as administrator<a class="to" href="#administrator" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>Close other face tracking programs first. Two of them can’t listen at the same time.</p>
+    <ol>
+    <li><span>Close your avatar program.</span></li>
+    <li><span>Right-click its icon and choose <b>Run as administrator</b>.</span></li>
+    <li><span>Restart Maskwire too.</span></li>
+    </ol>
+    <h3 id="report">Copy the report<a class="to" href="#report" aria-hidden="true" tabindex="-1">#</a></h3>
+    <p>You’ve tried everything we know. Tap <b>Copy report</b> on the phone and <a href="/support/">send it to us</a>. The report says what the phone sees and what you tried. It has no address, and all it says about your face is whether the phone sees one.</p>
+  </div>
+</main>
+<footer>
+  <a class="name" href="/">Maskwire</a>
+  <ul><li><a href="/help/">Help</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/support/">Support</a></li><li><a href="/licences.txt">Licences</a></li></ul>
+  <p>Maskwire is an independent app. Warudo, VSeeFace and iFacialMocap belong to their owners, who are not connected with it.</p>
+</footer>
+</body>
+</html>
